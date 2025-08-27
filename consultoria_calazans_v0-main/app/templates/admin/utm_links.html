@@ -1,0 +1,104 @@
+{% extends "layout.html" %}
+
+{% block title %}Consultoria Calazans - Gerenciamento de Links UTM{% endblock %}
+
+{% block scripts %}
+<script>
+    // Função para confirmar exclusão de link UTM
+    function confirmDeleteUTM(linkId, linkName) {
+        if (confirm(`Tem certeza que deseja excluir o link UTM "${linkName}"? Esta ação não pode ser desfeita.`)) {
+            // Redirecionar para a rota de exclusão
+            window.location.href = `/admin/utm-links/excluir/${linkId}`;
+        }
+    }
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="py-4">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+            <h1>Gerenciamento de Links UTM</h1>
+            <div class="mt-2 mt-md-0">
+                <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline-secondary me-2 mb-2 mb-md-0">Voltar ao Painel</a>
+                <a href="{{ url_for('admin.add_utm_link_route') }}" class="btn btn-outline-calazans">Adicionar Novo Link UTM</a>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">O que são links UTM?</h5>
+                <p class="text-muted mb-0 small">
+                    Entenda como os parâmetros UTM ajudam no rastreamento de campanhas.
+                </p>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Os parâmetros UTM são tags adicionadas ao final das URLs para rastrear a eficácia de campanhas de marketing online. 
+                Eles permitem identificar a origem dos visitantes, o tipo de campanha e outras informações importantes para análise de desempenho.</p>
+            </div>
+        </div>
+        
+        {% if links %}
+        <div class="card">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Links UTM Cadastrados</h5>
+                <p class="text-muted mb-0 small">
+                    Visualize e gerencie todos os links UTM criados para suas campanhas.
+                </p>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive admin-table">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>URL Base</th>
+                                <th>Fonte</th>
+                                <th>Campanha</th>
+                                <th>Data de Criação</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for link in links %}
+                            <tr>
+                                <td>{{ link.name }}</td>
+                                <td>{{ link.base_url }}</td>
+                                <td>{{ link.utm_source }}</td>
+                                <td>{{ link.utm_campaign }}</td>
+                                <td>{{ link.created_at }}</td>
+                                <td>
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <a href="{{ url_for('admin.view_utm_link_route', id=link.id) }}" 
+                                           class="btn btn-outline-primary" 
+                                           title="Visualizar detalhes">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <a href="{{ url_for('admin.edit_utm_link_route', id=link.id) }}" 
+                                           class="btn btn-outline-warning" 
+                                           title="Editar link UTM">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <button type="button" 
+                                                class="btn btn-outline-danger" 
+                                                title="Excluir link UTM"
+                                                onclick="confirmDeleteUTM({{ link.id }}, '{{ link.name }}')">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            <p>Nenhum link UTM cadastrado. Clique no botão "Adicionar Novo Link UTM" para começar.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %} 

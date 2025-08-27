@@ -1,0 +1,381 @@
+/* Variáveis de cores baseadas na nova identidade visual Calazans */
+:root {
+  --off-white: #f6f2ed;
+  --laranja-vibrante: #f04c2f;
+  --vermelho-escuro: #d62c35;
+  --laranja-medio: #fa7a39;
+  --vinho-profundo: #b61c3a;
+  --laranja-claro: #fba66e;
+  --cinza-medio: #606266;
+  --background-pattern: linear-gradient(135deg, var(--off-white) 25%, transparent 25%) -10px 0,
+                        linear-gradient(225deg, var(--off-white) 25%, transparent 25%) -10px 0,
+                        linear-gradient(315deg, var(--off-white) 25%, transparent 25%),
+                        linear-gradient(45deg, var(--off-white) 25%, transparent 25%);
+  --background-size: 20px 20px;
+  --background-color: #fff;
+}
+
+/* Estilos do Logo */
+.logo-circular {
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(214, 44, 53, 0.10);
+  border: 3px solid var(--laranja-vibrante);
+  background: #fff;
+}
+
+/* Estilos Gerais */
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--cinza-medio);
+  line-height: 1.6;
+  background: var(--off-white);
+  min-height: 100vh;
+}
+
+a {
+  color: var(--laranja-vibrante);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  text-decoration: underline;
+  color: var(--vermelho-escuro);
+}
+
+/* Header links hover rosa */
+.navbar-nav .nav-link:hover, .navbar-nav .nav-link:focus {
+  color: var(--laranja-claro) !important;
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+
+/* Títulos */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--vermelho-escuro);
+  font-weight: 700;
+}
+
+/* Botões */
+.btn-primary {
+  background-color: var(--laranja-vibrante);
+  border-color: var(--laranja-vibrante);
+  color: #fff;
+  transition: background 0.2s, color 0.2s, border 0.2s;
+}
+.btn-primary:hover, .btn-primary:focus {
+  background-color: var(--laranja-medio);
+  border-color: var(--laranja-medio);
+  color: #fff;
+}
+
+.btn-calazans-primary {
+  background-color: var(--laranja-vibrante);
+  border-color: var(--laranja-vibrante);
+  color: #fff;
+  transition: background 0.2s, color 0.2s, border 0.2s;
+}
+.btn-calazans-primary:hover, .btn-calazans-primary:focus {
+  background-color: var(--laranja-medio);
+  border-color: var(--laranja-medio);
+  color: #fff;
+}
+
+.btn-outline-secondary {
+  border-color: var(--laranja-claro);
+  color: var(--vermelho-escuro);
+}
+.btn-outline-secondary:hover, .btn-outline-secondary:focus {
+  background-color: var(--laranja-claro);
+  color: var(--vermelho-escuro);
+}
+
+.btn-outline-calazans {
+  border-color: var(--laranja-vibrante);
+  color: var(--laranja-vibrante);
+  background-color: transparent;
+}
+.btn-outline-calazans:hover, .btn-outline-calazans:focus {
+  background-color: var(--laranja-vibrante);
+  border-color: var(--laranja-vibrante);
+  color: white;
+}
+
+/* Layout */
+.min-h-screen {
+  min-height: 100vh;
+}
+
+.bg-calazans-primary {
+  background-color: var(--laranja-vibrante);
+}
+
+.bg-calazans-dark {
+  background-color: var(--vinho-profundo);
+}
+
+.badge-calazans {
+  background-color: var(--vermelho-escuro) !important;
+  color: white !important;
+}
+
+.bg-calazans-light {
+  background-color: var(--off-white);
+}
+
+/* Navbar */
+.navbar-custom {
+  background-color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  color: var(--laranja-vibrante);
+}
+
+.navbar-nav .nav-link {
+  color: var(--cinza-medio);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover, .navbar-nav .nav-link:focus {
+  color: var(--laranja-claro) !important;
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+
+.navbar-nav .active > .nav-link, .navbar-nav .nav-link.active {
+  color: var(--laranja-vibrante);
+}
+
+/* Hero Section */
+.hero {
+  padding: 80px 0;
+  position: relative;
+  background: linear-gradient(135deg, rgba(255,255,255,0.95) 60%, var(--laranja-claro) 100%);
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 400px;
+  height: 400px;
+  transform: translate(-50%, -50%);
+  background: url('../images/logo_final.png') center center/contain no-repeat;
+  opacity: 0.08;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--vermelho-escuro);
+  margin-bottom: 1.5rem;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  color: var(--cinza-medio);
+  margin-bottom: 2.5rem;
+}
+
+/* Cards */
+.card {
+  transition: transform 0.3s, box-shadow 0.3s;
+  margin-bottom: 20px;
+  border-color: #eee;
+  background: rgba(255,255,255,0.92);
+  box-shadow: 0 4px 16px rgba(214, 44, 53, 0.07);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(214, 44, 53, 0.1);
+}
+
+.card-title {
+  font-weight: bold;
+  color: var(--vermelho-escuro);
+}
+
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Features */
+.feature-item {
+  padding: 20px;
+  border-radius: 12px;
+  background-color: rgba(255,255,255,0.92);
+  box-shadow: 0 4px 16px rgba(214, 44, 53, 0.07);
+  margin-bottom: 20px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(214, 44, 53, 0.1);
+}
+
+/* Testimonials */
+.testimonial {
+  padding: 20px;
+  background-color: rgba(255,255,255,0.92);
+  box-shadow: 0 4px 16px rgba(214, 44, 53, 0.07);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  transition: transform 0.3s;
+}
+
+.testimonial:hover {
+  transform: translateY(-5px);
+}
+
+.testimonial-text {
+  font-style: italic;
+  margin-bottom: 15px;
+  color: var(--cinza-medio);
+}
+
+.testimonial-author {
+  font-weight: bold;
+  color: var(--vermelho-escuro);
+}
+
+/* Forms */
+.form-control:focus {
+  border-color: var(--laranja-vibrante);
+  box-shadow: 0 0 0 0.25rem rgba(240, 76, 47, 0.25);
+}
+
+/* Footer */
+footer {
+  background-color: var(--laranja-vibrante);
+  color: white;
+  padding: 40px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+  opacity: 0.1;
+  z-index: 0;
+}
+
+footer > .container {
+  position: relative;
+  z-index: 1;
+}
+
+footer a {
+  color: white;
+  transition: color 0.3s;
+}
+
+footer a:hover {
+  color: var(--laranja-claro);
+}
+
+/* Admin */
+.admin-header {
+  padding: 20px;
+  background-color: var(--off-white);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 16px rgba(214, 44, 53, 0.07);
+}
+
+.admin-table {
+  border-radius: 12px;
+  background-color: white;
+  box-shadow: 0 4px 16px rgba(214, 44, 53, 0.07);
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+/* Responsive Tables */
+.table-responsive {
+  padding: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 12px;
+}
+
+.table-responsive table {
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+.table-responsive .btn {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+}
+
+/* Mobile Button Adjustments */
+@media (max-width: 576px) {
+  .table-responsive .btn {
+    padding: 0.2rem 0.4rem;
+    font-size: 0.75rem;
+    margin: 0.1rem;
+  }
+}
+
+/* Animations */
+.animate-fade-in {
+  animation: fadeIn 1s ease;
+}
+
+.animate-fade-up {
+  animation: fadeUp 1s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Background for Cards */
+.card, .feature-item, .testimonial, .admin-header, .admin-table, .bg-white, .bg-calazans-light {
+  backdrop-filter: blur(10px);
+} 
